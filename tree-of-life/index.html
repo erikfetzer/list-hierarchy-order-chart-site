@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D0D0C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<title>The tree of life — lists.exposed</title>
+<meta name="description" content="A simplified tree of life from domain to species, with the branches textbooks got wrong.">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="/" aria-label="lists.exposed home">lists<b>.exposed</b></a>
+<nav class="nav" aria-label="Lists">
+<a href="/titles/">Titles</a>
+<a href="/governments/">Governments</a>
+<a href="/tree-of-life/" aria-current="page">Life</a>
+<a href="/languages/">Languages</a>
+<a href="/religions/">Religions</a>
+<a href="/military-ranks/">Military</a>
+</nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<p class="kicker">File 003 · Life</p>
+<h1 class="page-h1">The tree<br>of life</h1>
+<p class="lede">From the first cell to you, in <strong>seven branchings</strong>. Fold and unfold the branches, and open the red ones for the facts that broke the old textbook diagram.</p>
+<div class="stats"><span><b>3</b> domains</span><span><b>7</b> ranks deep</span><span><b id="exposed-count">0</b> exposed</span></div>
+</section>
+<div class="legend"><span><i></i>Hidden fact. Tap any branch for details.</span><span>− / + folds a branch</span></div>
+<div id="tree"></div>
+<section class="notes">
+<div><h2>Read with care</h2><p>This is a tiny slice: millions of species, and we show a handful. Biologists also keep moving branches as DNA evidence comes in, so ranks like "kingdom" are handy labels more than hard facts.</p></div>
+<div><h2>Sources</h2><ul>
+<li><a href="https://en.wikipedia.org/wiki/Tree_of_life_(biology)">Tree of life (biology)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Three-domain_system">Three-domain system</a></li>
+<li><a href="https://www.onezoom.org/">OneZoom tree of life explorer</a></li></ul></div>
+<div><h2>Related files</h2><div class="rel"><a href="/languages/">004 · Language families →</a><a href="/religions/">005 · Religions →</a></div></div>
+</section>
+</main>
+<footer><div class="wrap">
+<span>lists.exposed — every hierarchy is hiding something.</span>
+<span>Draft. Facts checked against linked sources; corrections welcome.</span>
+</div></footer>
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+<div class="in"><button class="close" type="button">Close ✕</button><div class="body" style="display:flex;flex-direction:column;gap:16px;flex:1"></div></div>
+</dialog>
+<script>window.TREE = {"caption": "Simplified tree of life", "root": {"t": "Life", "g": "Every living thing shares one common ancestor, about 4 billion years ago.", "n": "All", "x": "Viruses are not on the tree. They can't copy themselves without a host cell, so most biologists leave them off it.", "src": "https://en.wikipedia.org/wiki/Virus", "srcName": "Virus", "children": [{"t": "Bacteria", "g": "Single cells with no nucleus. Everywhere, from soil to your gut.", "n": "Domain", "x": "The old claim that bacterial cells outnumber yours 10 to 1 was revised in 2016 to roughly 1 to 1.", "src": "https://en.wikipedia.org/wiki/Human_microbiome", "srcName": "Human microbiome", "children": [{"t": "Cyanobacteria", "g": "Bacteria that photosynthesize.", "n": "Phylum", "x": "They put the oxygen in the air. Their photosynthesis set off the Great Oxidation Event about 2.4 billion years ago.", "src": "https://en.wikipedia.org/wiki/Great_Oxidation_Event", "srcName": "Great Oxidation Event"}, {"t": "Proteobacteria", "g": "A huge group that includes E. coli and Salmonella.", "n": "Phylum", "x": "Your mitochondria descend from one of these. An ancient alphaproteobacterium was swallowed by another cell and never left.", "src": "https://en.wikipedia.org/wiki/Mitochondrion", "srcName": "Mitochondrion"}]}, {"t": "Archaea", "g": "Single cells that look like bacteria but are chemically very different.", "n": "Domain", "x": "Until 1977 they were lumped in with bacteria. Carl Woese split them off by comparing ribosomal RNA, not by looking at them.", "src": "https://en.wikipedia.org/wiki/Archaea", "srcName": "Archaea", "children": [{"t": "Asgard archaea", "g": "Recently discovered microbes named after Norse gods' realms.", "n": "Superphylum", "x": "Many biologists now think eukaryotes, including you, branched out from within the archaea. That would make the \"three domains\" really two.", "src": "https://en.wikipedia.org/wiki/Asgard_(archaea)", "srcName": "Asgard (archaea)"}]}, {"t": "Eukarya", "g": "Cells with a nucleus: everything from yeast to whales.", "n": "Domain", "children": [{"t": "Animals", "g": "Many-celled organisms that eat other organisms.", "n": "Kingdom", "children": [{"t": "Chordates", "g": "Animals with a spinal cord, or an early version of one.", "n": "Phylum", "children": [{"t": "Mammals", "g": "Hair and milk.", "n": "Class", "children": [{"t": "Primates", "g": "Lemurs, monkeys and apes.", "n": "Order", "children": [{"t": "Great apes", "g": "Orangutans, gorillas, chimpanzees and humans.", "n": "Family", "children": [{"t": "Homo sapiens", "g": "Us.", "n": "Species", "x": "Humans are formally great apes, and chimpanzees are more closely related to us than they are to gorillas.", "src": "https://en.wikipedia.org/wiki/Hominidae", "srcName": "Hominidae"}]}]}, {"t": "Even-toed ungulates", "g": "Pigs, deer, cattle and camels.", "n": "Order", "x": "Whales belong here. Their closest living relative is the hippopotamus.", "src": "https://en.wikipedia.org/wiki/Artiodactyl", "srcName": "Artiodactyl"}]}, {"t": "Birds", "g": "Feathers, beaks and hollow bones.", "n": "Class", "x": "Birds are living dinosaurs. A sparrow is more closely related to T. rex than T. rex was to Stegosaurus.", "src": "https://en.wikipedia.org/wiki/Origin_of_birds", "srcName": "Origin of birds"}]}, {"t": "Arthropods", "g": "Insects, spiders and crustaceans: jointed legs and an exoskeleton.", "n": "Phylum", "x": "Insects evolved from within the crustaceans, so in a family-tree sense a bee is a kind of land crustacean.", "src": "https://en.wikipedia.org/wiki/Pancrustacea", "srcName": "Pancrustacea"}]}, {"t": "Fungi", "g": "Mushrooms, molds and yeasts.", "n": "Kingdom", "x": "Fungi are more closely related to animals than to plants. Both belong to a group called opisthokonts.", "src": "https://en.wikipedia.org/wiki/Opisthokont", "srcName": "Opisthokont"}, {"t": "Plants", "g": "Land plants and green algae.", "n": "Kingdom"}, {"t": "\"Protists\"", "g": "Every eukaryote that isn't an animal, plant or fungus.", "n": "Catch-all", "x": "\"Protist\" isn't a real branch. It's a leftover bin, and some protists are closer to animals than to other protists.", "src": "https://en.wikipedia.org/wiki/Protist", "srcName": "Protist"}]}]}};</script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

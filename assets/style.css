@@ -128,3 +128,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .redact.anim{animation:scan 2.4s steps(2) infinite}
   @keyframes scan{50%{filter:brightness(1.25)}}
 }
+
+/* tree */
+.tree-box{border:1px solid var(--line);background:var(--surface);padding:28px 24px 32px;overflow-x:auto}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:15px;padding-left:22px;border-left:1px solid var(--line)}
+.tree li{position:relative;padding-top:10px}
+.tree ul>li::before{content:"";position:absolute;left:-22px;top:31px;width:18px;border-top:1px solid var(--line)}
+.tree li.closed>ul{display:none}
+.node{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:44px}
+.tog{all:unset;box-sizing:border-box;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-family:var(--mono);font-size:14px;color:var(--muted);cursor:pointer;flex:none;background:var(--bg)}
+.tog:hover,.tog:focus-visible{color:var(--text);border-color:var(--red)}
+.tog.leaf{border:0;background:transparent;width:30px;cursor:default}
+.tog.leaf::after{content:"";width:7px;height:7px;background:var(--line)}
+.nbtn{all:unset;box-sizing:border-box;display:inline-flex;align-items:baseline;gap:10px;padding:8px 10px;margin-left:-4px;cursor:pointer;border:1px solid transparent;min-height:44px}
+.nbtn:hover{border-color:var(--line);background:var(--surface-2)}
+.nbtn:focus-visible{outline:2px solid var(--red);outline-offset:0}
+.nbtn .rk{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.nbtn .nm{font-weight:600;font-size:16px}
+.nbtn .dot{width:9px;height:9px;background:var(--red);align-self:center}
+.d0>.node .nm{font-family:var(--display);font-stretch:75%;font-variation-settings:"wdth" 75;font-weight:800;text-transform:uppercase;font-size:30px}
+.d1>.node .nm{font-family:var(--display);font-stretch:75%;font-variation-settings:"wdth" 75;font-weight:800;text-transform:uppercase;font-size:22px}
+.ng{font-size:14px;color:var(--muted);flex:1 1 220px;min-width:0}
+@media (max-width:640px){.d0>.node .nm{font-size:24px}.d1>.node .nm{font-size:19px}.tree ul{margin-left:12px;padding-left:14px}.tree ul>li::before{left:-14px;width:10px}.tree-box{padding:20px 14px}}
