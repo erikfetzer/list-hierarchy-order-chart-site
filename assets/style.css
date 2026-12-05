@@ -222,3 +222,4 @@ h2.cat+.files{margin-top:16px;margin-bottom:0}
 #files .files:last-child{margin-bottom:80px}
 .files{background:none;border:0;gap:0}
 .files .file{border:1px solid var(--line);margin:0 -1px -1px 0}
+.cell .t{padding-right:14px}

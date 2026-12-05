@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D0D0C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<title>The elements, ranked — lists.exposed</title>
+<meta name="description" content="The chemical elements ranked four ways: in the Earth's crust, the human body, the universe, and by density.">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="/" aria-label="lists.exposed home">lists<b>.exposed</b></a>
+<nav class="nav" aria-label="Lists"><a href="/titles/">Titles</a><a href="/governments/">Governments</a><a href="/cities/">Cities</a><a href="/tree-of-life/">Life</a><a href="/#files">All files</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<p class="kicker">File 010 · Science &amp; body</p>
+<h1 class="page-h1">The elements,<br>ranked</h1>
+<p class="lede">The same periodic table, <strong>ranked four ways</strong>. The ground, your body and the universe are made of very different mixes.</p>
+<div class="stats"><span><b>4</b> rankings</span><span><b>118</b> known elements</span><span><b id="exposed-count">0</b> exposed</span></div>
+</section>
+<div class="legend"><span><i></i>Hidden fact. Tap any row for details.</span></div>
+<section class="cities" aria-labelledby="crust-h">
+<div class="chead"><div><p class="kicker">Ranking A · Earth's crust</p><h2 id="crust-h">What the ground is made of</h2><p class="sysdesc" style="margin:10px 0 0">Percentage by mass.</p></div></div>
+<ol class="bars" id="crust"></ol><p class="sr" role="status" aria-live="polite" id="crust-status"></p>
+</section>
+<section class="cities" aria-labelledby="body-h">
+<div class="chead"><div><p class="kicker">Ranking B · The human body</p><h2 id="body-h">What you are made of</h2><p class="sysdesc" style="margin:10px 0 0">Percentage by mass.</p></div></div>
+<ol class="bars" id="body"></ol><p class="sr" role="status" aria-live="polite" id="body-status"></p>
+</section>
+<section class="cities" aria-labelledby="universe-h">
+<div class="chead"><div><p class="kicker">Ranking C · The universe</p><h2 id="universe-h">What everything is made of</h2><p class="sysdesc" style="margin:10px 0 0">Percentage of ordinary matter by mass, log scale.</p></div></div>
+<ol class="bars" id="universe"></ol><p class="sr" role="status" aria-live="polite" id="universe-status"></p>
+</section>
+<section class="cities" aria-labelledby="dense-h">
+<div class="chead"><div><p class="kicker">Ranking D · Density</p><h2 id="dense-h">The heaviest metals</h2><p class="sysdesc" style="margin:10px 0 0">Grams per cubic centimetre.</p></div></div>
+<ol class="bars" id="dense"></ol><p class="sr" role="status" aria-live="polite" id="dense-status"></p>
+</section>
+
+
+<section class="notes">
+<div><h2>Read with care</h2><p>Figures are commonly cited approximate values. Crust and universe abundances vary by source and method.</p></div>
+<div><h2>Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Abundance_of_the_chemical_elements">Abundance of the chemical elements</a></li><li><a href="https://en.wikipedia.org/wiki/Composition_of_the_human_body">Composition of the human body</a></li></ul></div>
+<div><h2>Related files</h2><div class="rel"><a href="/bones/">024 · Bones of the body →</a><a href="/titles/">001 · Titles across cultures →</a></div></div>
+</section>
+</main>
+<footer><div class="wrap">
+<span>lists.exposed — every hierarchy is hiding something.</span>
+<span>Draft. Facts checked against linked sources; corrections welcome.</span>
+</div></footer>
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+<div class="in"><button class="close" type="button">Close ✕</button><div class="body" style="display:flex;flex-direction:column;gap:16px;flex:1"></div></div>
+</dialog>
+<script>window.RANKED = {"sections": [{"id": "crust", "kicker": "Ranking A · Earth's crust", "title": "What the ground is made of", "unit": "%", "ctx": "Share of Earth's crust by mass", "note": "Percentage by mass.", "items": [{"t": "Oxygen", "v": 46.1, "sub": "O", "x": "Nearly half the rock under your feet, by weight, is oxygen, locked into minerals like quartz.", "src": "https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust", "srcName": "Abundance in Earth's crust"}, {"t": "Silicon", "v": 28.2, "sub": "Si"}, {"t": "Aluminium", "v": 8.2, "sub": "Al"}, {"t": "Iron", "v": 5.6, "sub": "Fe"}, {"t": "Calcium", "v": 4.2, "sub": "Ca"}, {"t": "Sodium", "v": 2.4, "sub": "Na"}, {"t": "Magnesium", "v": 2.3, "sub": "Mg"}, {"t": "Potassium", "v": 2.1, "sub": "K"}]}, {"id": "body", "kicker": "Ranking B · The human body", "title": "What you are made of", "unit": "%", "ctx": "Share of the human body by mass", "note": "Percentage by mass.", "items": [{"t": "Oxygen", "v": 65, "sub": "O", "x": "By mass you're mostly oxygen, because you're mostly water. By number of atoms, hydrogen wins.", "src": "https://en.wikipedia.org/wiki/Composition_of_the_human_body", "srcName": "Composition of the human body"}, {"t": "Carbon", "v": 18.5, "sub": "C"}, {"t": "Hydrogen", "v": 9.5, "sub": "H"}, {"t": "Nitrogen", "v": 3.2, "sub": "N"}, {"t": "Calcium", "v": 1.5, "sub": "Ca"}, {"t": "Phosphorus", "v": 1.0, "sub": "P"}, {"t": "Potassium", "v": 0.4, "sub": "K"}, {"t": "Sulfur", "v": 0.3, "sub": "S"}]}, {"id": "universe", "kicker": "Ranking C · The universe", "title": "What everything is made of", "unit": "%", "scale": "log", "ctx": "Share of ordinary matter in the universe by mass", "note": "Percentage of ordinary matter by mass, log scale.", "items": [{"t": "Hydrogen", "v": 74, "sub": "H", "x": "Hydrogen and helium make up about 98% of ordinary matter. Nearly every other element was forged later, inside stars.", "src": "https://en.wikipedia.org/wiki/Abundance_of_the_chemical_elements", "srcName": "Abundance of the elements"}, {"t": "Helium", "v": 24, "sub": "He"}, {"t": "Oxygen", "v": 1.0, "sub": "O"}, {"t": "Carbon", "v": 0.5, "sub": "C"}, {"t": "Neon", "v": 0.13, "sub": "Ne"}, {"t": "Iron", "v": 0.11, "sub": "Fe"}, {"t": "Nitrogen", "v": 0.1, "sub": "N"}, {"t": "Silicon", "v": 0.07, "sub": "Si"}]}, {"id": "dense", "kicker": "Ranking D · Density", "title": "The heaviest metals", "unit": "g/cm³", "ctx": "Density at room temperature", "note": "Grams per cubic centimetre.", "items": [{"t": "Osmium", "v": 22.59, "sub": "Os", "x": "Osmium and iridium are so close that their order flipped depending on how they were measured, until X-ray methods settled it in osmium's favour.", "src": "https://en.wikipedia.org/wiki/Osmium", "srcName": "Osmium"}, {"t": "Iridium", "v": 22.56, "sub": "Ir"}, {"t": "Platinum", "v": 21.45, "sub": "Pt"}, {"t": "Rhenium", "v": 21.02, "sub": "Re"}, {"t": "Gold", "v": 19.3, "sub": "Au", "x": "All the gold ever mined would fit in a cube only about 22 m on each side.", "src": "https://en.wikipedia.org/wiki/Gold", "srcName": "Gold"}, {"t": "Tungsten", "v": 19.25, "sub": "W"}]}]};</script>
+<script src="/assets/app.js"></script>
+<script src="/assets/ranked.js"></script>
+</body>
+</html>
