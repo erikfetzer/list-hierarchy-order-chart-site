@@ -25,6 +25,7 @@
     });
     dlg.showModal();
   }
+  window.LX_open = openItem;
   if (dlg) {
     dlg.querySelector('.close').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });

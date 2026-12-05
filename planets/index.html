@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D0D0C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<title>Planets by size — lists.exposed</title>
+<meta name="description" content="The planets of our solar system ranked by size, plus Pluto, with surprising facts.">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="/" aria-label="lists.exposed home">lists<b>.exposed</b></a>
+<nav class="nav" aria-label="Lists"><a href="/titles/">Titles</a><a href="/governments/">Governments</a><a href="/cities/">Cities</a><a href="/tree-of-life/">Life</a><a href="/#files">All files</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<p class="kicker">File 015 · Earth &amp; sky</p>
+<h1 class="page-h1">Planets<br>by size</h1>
+<p class="lede">Eight planets and one famous demotion. Jupiter is <strong>more than eleven Earths wide</strong>; Mercury is smaller than two moons.</p>
+<div class="stats"><span><b>8</b> planets</span><span><b>+1</b> dwarf</span><span><b id="exposed-count">0</b> exposed</span></div>
+</section>
+<div class="legend"><span><i></i>Hidden fact. Tap any row for details.</span></div>
+<section class="cities" aria-labelledby="planets-h">
+<div class="chead"><div><p class="kicker">Equatorial diameter</p><h2 id="planets-h">The planets by size</h2></div></div>
+<ol class="bars" id="planets"></ol><p class="sr" role="status" aria-live="polite" id="planets-status"></p>
+</section>
+
+
+<section class="notes">
+<div><h2>Read with care</h2><p>Diameters are equatorial and rounded. Gas giants bulge at the equator, so their pole-to-pole diameters are smaller.</p></div>
+<div><h2>Sources</h2><ul><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA planetary fact sheet</a></li></ul></div>
+<div><h2>Related files</h2><div class="rel"><a href="/cities/">007 · Largest cities →</a><a href="/countries-by-area/">012 · Largest countries →</a></div></div>
+</section>
+</main>
+<footer><div class="wrap">
+<span>lists.exposed — every hierarchy is hiding something.</span>
+<span>Draft. Facts checked against linked sources; corrections welcome.</span>
+</div></footer>
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+<div class="in"><button class="close" type="button">Close ✕</button><div class="body" style="display:flex;flex-direction:column;gap:16px;flex:1"></div></div>
+</dialog>
+<script>window.RANKED = {"sections": [{"id": "planets", "kicker": "Equatorial diameter", "title": "The planets by size", "unit": "km", "fmt": "int", "ctx": "Diameter", "items": [{"t": "Jupiter", "v": 139820, "sub": "Gas giant", "x": "Jupiter is so massive that it and the Sun orbit a shared point just outside the Sun's surface.", "src": "https://en.wikipedia.org/wiki/Jupiter", "srcName": "Jupiter"}, {"t": "Saturn", "v": 116460, "sub": "Gas giant", "x": "Saturn is less dense than water. In a big enough bathtub, it would float.", "src": "https://en.wikipedia.org/wiki/Saturn", "srcName": "Saturn"}, {"t": "Uranus", "v": 50724, "sub": "Ice giant", "x": "Uranus is tipped on its side, rolling around the Sun with its axis tilted about 98°.", "src": "https://en.wikipedia.org/wiki/Uranus", "srcName": "Uranus"}, {"t": "Neptune", "v": 49244, "sub": "Ice giant"}, {"t": "Earth", "v": 12742, "sub": "Rocky"}, {"t": "Venus", "v": 12104, "sub": "Rocky", "x": "A day on Venus (one full rotation) is longer than its year.", "src": "https://en.wikipedia.org/wiki/Venus", "srcName": "Venus"}, {"t": "Mars", "v": 6779, "sub": "Rocky"}, {"t": "Mercury", "v": 4879, "sub": "Rocky", "x": "Mercury is smaller than two moons: Jupiter's Ganymede and Saturn's Titan.", "src": "https://en.wikipedia.org/wiki/Mercury_(planet)", "srcName": "Mercury"}, {"t": "Pluto", "v": 2377, "sub": "Dwarf planet since 2006", "x": "Pluto was demoted to dwarf planet in 2006. It's smaller than Earth's Moon.", "src": "https://en.wikipedia.org/wiki/Pluto", "srcName": "Pluto"}]}]};</script>
+<script src="/assets/app.js"></script>
+<script src="/assets/ranked.js"></script>
+</body>
+</html>

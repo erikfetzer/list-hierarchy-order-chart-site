@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D0D0C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<title>Largest cities — lists.exposed</title>
+<meta name="description" content="The world's largest cities and metro areas, with UN projections to 2050, and why the rankings depend on where you draw the line.">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="/" aria-label="lists.exposed home">lists<b>.exposed</b></a>
+<nav class="nav" aria-label="Lists"><a href="/titles/">Titles</a><a href="/governments/">Governments</a><a href="/cities/" aria-current="page">Cities</a><a href="/tree-of-life/">Life</a><a href="/#files">All files</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<p class="kicker">File 007 · Earth &amp; sky</p>
+<h1 class="page-h1">Largest<br>cities</h1>
+<p class="lede">Which city is the biggest depends on <strong>where you draw the line</strong>. Count the whole built-up area and Jakarta wins. Count official city limits and a Chinese municipality the size of Austria does. Flip to <strong>2050</strong> to see the UN's projection.</p>
+<div class="stats"><span><b>10</b> megacities ranked</span><span><b>2025 → 2050</b></span><span><b id="exposed-count">0</b> exposed</span></div>
+</section>
+<div class="legend"><span><i></i>Hidden fact. Tap any row for details.</span></div>
+<section class="cities" aria-labelledby="metro-h">
+<div class="chead"><div><p class="kicker">Ranking A · Metro areas</p><h2 id="metro-h">The built-up sprawl</h2><p class="sysdesc" style="margin:10px 0 0">UN urban agglomerations, in millions. Flip to see the 2050 projection re-rank.</p></div><div class="yeartog" role="group" aria-label="Year" data-for="metro"><button type="button" class="chip" data-y="y25" aria-pressed="true">2025</button><button type="button" class="chip" data-y="y50" aria-pressed="false">2050 projection</button></div></div>
+<ol class="bars" id="metro"></ol><p class="sr" role="status" aria-live="polite" id="metro-status"></p>
+</section>
+<section class="cities" aria-labelledby="proper-h">
+<div class="chead"><div><p class="kicker">Ranking B · City limits</p><h2 id="proper-h">The official borders</h2><p class="sysdesc" style="margin:10px 0 0">Population inside administrative boundaries, China 2020 census, in millions.</p></div></div>
+<ol class="bars" id="proper"></ol><p class="sr" role="status" aria-live="polite" id="proper-status"></p>
+</section>
+
+
+<section class="notes">
+<div><h2>Read with care</h2><p>"Metro area" here is the UN's urban agglomeration: the continuous built-up area, wherever official borders fall. Projections assume current trends; they're estimates, not destiny.</p></div>
+<div><h2>Sources</h2><ul>
+<li><a href="https://population.un.org/wup/">UN World Urbanization Prospects 2025</a></li>
+<li><a href="https://www.destatis.de/EN/Themes/Countries-Regions/International-Statistics/Data-Topic/Population-Labour-Social-Issues/DemographyMigration/UrbanPopulation.html">Destatis summary of the UN top 10</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_cities_in_China_by_population">Cities in China by population (2020 census)</a></li></ul></div>
+<div><h2>Related files</h2><div class="rel"><a href="/countries-by-area/">012 · Largest countries →</a><a href="/mountains/">013 · Highest mountains →</a></div></div>
+</section>
+</main>
+<footer><div class="wrap">
+<span>lists.exposed — every hierarchy is hiding something.</span>
+<span>Draft. Facts checked against linked sources; corrections welcome.</span>
+</div></footer>
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+<div class="in"><button class="close" type="button">Close ✕</button><div class="body" style="display:flex;flex-direction:column;gap:16px;flex:1"></div></div>
+</dialog>
+<script>window.RANKED = {"sections": [{"id": "metro", "kicker": "Ranking A · Metro areas", "title": "The built-up sprawl", "unit": "M", "fmt": "m1", "ctx": "Metro area · UN 2025", "note": "UN urban agglomerations, in millions. Flip to see the 2050 projection re-rank.", "years": [{"key": "y25", "label": "2025"}, {"key": "y50", "label": "2050 projection"}], "items": [{"c": "id", "t": "Jakarta", "sub": "Indonesia", "y25": 41.9, "y50": 51.8, "x": "Indonesia is building a new capital, Nusantara, on Borneo, partly because parts of Jakarta are sinking.", "src": "https://en.wikipedia.org/wiki/Nusantara_(city)", "srcName": "Nusantara (city)"}, {"c": "bd", "t": "Dhaka", "sub": "Bangladesh", "y25": 36.6, "y50": 52.1, "x": "The UN expects Dhaka to overtake Jakarta and become the world's largest city by mid-century, growing more than 40% in 25 years.", "src": "https://population.un.org/wup/", "srcName": "UN World Urbanization Prospects 2025"}, {"c": "jp", "t": "Tokyo", "sub": "Japan", "y25": 33.4, "y50": 30.7, "x": "In the UN's 2018 edition Tokyo was #1 and Jakarta was 33rd. The 2025 edition counts cities by a new, harmonised definition of where urban areas end, which reshuffled the top of the list.", "src": "https://www.axios.com/2025/11/24/jakarta-tokyo-worlds-biggest-city-population", "srcName": "Axios on the UN report"}, {"c": "in", "t": "New Delhi", "sub": "India", "y25": 30.2, "y50": 33.9}, {"c": "cn", "t": "Shanghai", "sub": "China", "y25": 29.6, "y50": 34.9}, {"c": "cn", "t": "Guangzhou", "sub": "China", "y25": 27.6, "y50": 29.2}, {"c": "eg", "t": "Cairo", "sub": "Egypt", "y25": 25.6, "y50": 32.4, "x": "Cairo is the only city outside Asia in the world's top ten.", "src": "https://population.un.org/wup/", "srcName": "UN World Urbanization Prospects 2025"}, {"c": "ph", "t": "Manila", "sub": "Philippines", "y25": 24.7, "y50": 27.1}, {"c": "in", "t": "Kolkata", "sub": "India", "y25": 22.6, "y50": 23.8}, {"c": "kr", "t": "Seoul", "sub": "South Korea", "y25": 22.5, "y50": 21.2, "x": "Seoul is projected to shrink. South Korea has the world's lowest fertility rate, well under one child per woman.", "src": "https://en.wikipedia.org/wiki/Aging_of_South_Korea", "srcName": "Aging of South Korea"}]}, {"id": "proper", "kicker": "Ranking B · City limits", "title": "The official borders", "unit": "M", "fmt": "m1", "ctx": "City limits · 2020 census", "note": "Population inside administrative boundaries, China 2020 census, in millions.", "items": [{"c": "cn", "t": "Chongqing", "sub": "China", "v": 32.05, "x": "Chongqing's \"city\" is a province-sized municipality of about 82,000 km², close to the size of Austria, and much of it is countryside.", "src": "https://en.wikipedia.org/wiki/Chongqing", "srcName": "Chongqing"}, {"c": "cn", "t": "Shanghai", "sub": "China", "v": 24.87}, {"c": "cn", "t": "Beijing", "sub": "China", "v": 21.89}, {"c": "cn", "t": "Chengdu", "sub": "China", "v": 20.94}, {"c": "cn", "t": "Guangzhou", "sub": "China", "v": 18.68}, {"c": "cn", "t": "Shenzhen", "sub": "China", "v": 17.56, "x": "In 1980 Shenzhen was a cluster of towns with a few hundred thousand people. It became China's first Special Economic Zone that year.", "src": "https://en.wikipedia.org/wiki/Shenzhen"}]}]};</script>
+<script src="/assets/app.js"></script>
+<script src="/assets/ranked.js"></script>
+</body>
+</html>
