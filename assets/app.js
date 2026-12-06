@@ -115,6 +115,28 @@
       html += '</tr>';
     });
     mHost.innerHTML = html + '</tbody></table></div>';
+    if (L.cols.length > 6) {
+      const bar = document.createElement('div'); bar.className = 'chips colpick'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Show or hide columns');
+      bar.innerHTML = '<span class="cp-l">Columns</span>' + L.cols.map((c, i) => `<button type="button" class="chip" data-col="${i}" aria-pressed="true">${esc(c.name)}</button>`).join('') +
+        '<button type="button" class="chip" data-col="all">Show all</button>';
+      mHost.insertBefore(bar, mHost.firstChild);
+      const table = mHost.querySelector('table.matrix');
+      const apply = () => {
+        const on = [...bar.querySelectorAll('[data-col]:not([data-col=all])')].map((b) => b.getAttribute('aria-pressed') === 'true');
+        table.querySelectorAll('tr').forEach((tr) => [...tr.children].slice(1).forEach((cell, i) => { cell.hidden = !on[i]; }));
+        table.style.minWidth = (150 + on.filter(Boolean).length * 170) + 'px';
+      };
+      bar.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-col]'); if (!b) return;
+        if (b.dataset.col === 'all') bar.querySelectorAll('[data-col]:not([data-col=all])').forEach((x) => x.setAttribute('aria-pressed', 'true'));
+        else {
+          const onNow = bar.querySelectorAll('[data-col][aria-pressed=true]:not([data-col=all])').length;
+          if (b.getAttribute('aria-pressed') === 'true' && onNow === 1) return;
+          b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+        }
+        apply();
+      });
+    }
     setCount(L.rows.reduce((a, r) => a + r.cells.filter((c) => c && c.x).length, 0));
     mHost.addEventListener('click', (e) => {
       const b = e.target.closest('button.cell'); if (!b) return;
@@ -134,8 +156,9 @@
       const id = flat.length; flat.push({ it, ctx: path.join(' › ') || 'Root' });
       if (it.x) count++;
       const kids = it.children || [];
-      let h = `<li class="d${Math.min(depth, 4)}"><div class="node">`;
-      if (kids.length) h += `<button class="tog" type="button" aria-expanded="true" aria-label="Collapse ${esc(it.t)}"><span aria-hidden="true">−</span></button>`;
+      const folded = kids.length && T.openDepth != null && depth >= T.openDepth;
+      let h = `<li class="d${Math.min(depth, 4)}${folded ? ' closed' : ''}"><div class="node">`;
+      if (kids.length) h += `<button class="tog" type="button" aria-expanded="${!folded}" aria-label="${folded ? 'Expand' : 'Collapse'} ${esc(it.t)}"><span aria-hidden="true">${folded ? '+' : '−'}</span></button>`;
       else h += '<span class="tog leaf" aria-hidden="true"></span>';
       h += `<button class="nbtn" type="button" data-i="${id}">${it.n ? `<span class="rk">${esc(it.n)}</span>` : ''}<span class="nm">${esc(it.t)}</span>${it.x ? '<span class="dot" aria-hidden="true"></span><span class="sr">, has a hidden fact</span>' : ''}</button>`;
       if (it.g) h += `<span class="ng">${esc(it.g)}</span>`;
@@ -176,7 +199,7 @@
       const d3 = window.d3;
       const root = d3.hierarchy(data, (d) => d.children);
       const leaves = root.leaves().length;
-      const size = Math.max(820, Math.min(1400, leaves * 11));
+      const size = Math.max(820, Math.min(2600, leaves * 10.5));
       const R = size / 2 - 150;
       d3.cluster().size([2 * Math.PI, R]).separation((a, b) => (a.parent === b.parent ? 1 : 1.6))(root);
       const svg = d3.create('svg').attr('viewBox', [-size / 2, -size / 2, size, size]).attr('width', size).attr('height', size)
@@ -200,7 +223,7 @@
         .text((d) => d.data.t)
         .clone(true).lower().attr('class', (d) => 'tg-t tg-halo d' + Math.min(d.depth, 3));
       fig.appendChild(svg.node());
-      fig.scrollLeft = (fig.scrollWidth - fig.clientWidth) / 2;
+      fig.scrollLeft = (fig.scrollWidth - fig.clientWidth) / 2; fig.scrollTop = (fig.scrollHeight - fig.clientHeight) / 2;
       function open(d) {
         const it = d.data; const path = d.ancestors().reverse().slice(0, -1).map((a) => a.data.t).join(' › ') || 'Root';
         if (!it.w && it.w !== false) it._w = it.t.replace(/"/g, '');

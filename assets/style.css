@@ -249,8 +249,8 @@ ol.bars:not(.thumbs) .th{display:none}
 .ctab tr.lr .cn>span::after{content:"Limited recognition / associated";font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-top:4px}
 
 /* radial tree graphic */
-.tree-graphic{margin:0 0 24px;border:1px solid var(--line);background:radial-gradient(circle at center,#161613 0%,var(--bg) 70%);overflow:auto;position:relative;max-height:1100px;display:flex;justify-content:center}
-.tree-graphic svg{display:block;flex:none}
+.tree-graphic{margin:0 0 24px;border:1px solid var(--line);background:radial-gradient(circle at center,#161613 0%,var(--bg) 70%);overflow:auto;position:relative;max-height:1100px;display:flex}
+.tree-graphic svg{display:block;flex:none;margin:auto}
 .tg-hint{position:sticky;left:12px;top:12px;align-self:flex-start;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;margin-right:-160px;z-index:1}
 .tg-node{cursor:pointer}
 .tg-node:focus{outline:none}
@@ -260,3 +260,8 @@ ol.bars:not(.thumbs) .th{display:none}
 .tg-t.d2{font-size:12px;font-weight:600;fill:#EDEBE4}
 .tg-t.tg-halo{stroke:#0D0D0C;stroke-width:4px;stroke-linejoin:round;fill:none}
 .tg-node:hover .tg-t,.tg-node:focus-visible .tg-t{fill:#FF4A2E}
+.colpick{align-items:center;margin:0 0 12px}
+.colpick .cp-l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.colpick .chip{min-height:40px;padding:8px 10px}
+.colpick .chip[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
+.tree-graphic{max-height:1200px}
