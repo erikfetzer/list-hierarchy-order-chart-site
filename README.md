@@ -1,4 +1,4 @@
-# lists.exposed
+# hierarchy.guide
 
 **Every hierarchy is hiding something.** Visual, sourced lists of how the world is ranked, ruled and related. Each list is a chart you read across (equivalents) and down (the ladder). Cells with a red mark hide an "exposed" fact, the exception the chart smooths over, with a source link.
 
