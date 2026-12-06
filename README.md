@@ -3,7 +3,7 @@
 **Every hierarchy is hiding something.** Visual, sourced lists of how the world is ranked, ruled and related. Each list is a chart you read across (equivalents) and down (the ladder). Cells with a red mark hide an "exposed" fact, the exception the chart smooths over, with a source link.
 
 ## Files
-Grouped on the home page by category: Power & rank, Life & belief, Earth & sky, Built & business, Science & body, Scales & games, Sport & culture. 24 files live.
+Grouped on the home page by category: Power & rank, Life & belief, Earth & sky, Built & business, Science & body, Scales & games, Sport & culture. 49 files live.
 
 ## How it's built
 Static HTML, no build step at deploy time. Deploy the folder to any static host (Vercel works as is).

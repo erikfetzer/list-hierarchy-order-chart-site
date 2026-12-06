@@ -29,7 +29,7 @@
           delta = `<span class="delta ${pct < 0 ? 'down' : 'up'}">${pct < 0 ? '▼' : '▲'} ${Math.abs(pct).toFixed(0)}% by ${esc(S.years[1].label.split(' ')[0])}</span>`;
         }
         return `<li><button class="bar-row" type="button" data-i="${idx}"><span class="rk">${S.keepOrder ? esc(it.rk ?? i + 1) : i + 1}</span>` +
-          (S.noWiki ? '' : `<span class="th" data-w="${esc(it.w || it.t)}" aria-hidden="true"></span>`) +
+          (S.noWiki || it.w === false ? (S.noWiki ? '' : '<span class="th" aria-hidden="true"></span>') : `<span class="th" data-w="${esc(it.w || it.t)}" aria-hidden="true"></span>`) +
           `<span class="who">${it.c ? `<img src="/assets/flags/${esc(it.c)}.svg" alt="" width="24" height="18" loading="lazy">` : ''}<span class="nm">${esc(it.t)}${it.x ? '<span class="dot" aria-hidden="true"></span>' : ''}</span>${it.sub ? `<span class="sb">${esc(it.sub)}</span>` : ''}</span>` +
           `<span class="track" aria-hidden="true"><span class="fill" style="width:${w(v).toFixed(1)}%"></span></span>` +
           `<span class="val">${esc(it.label || (v == null ? '' : fmt(v) + (S.unit ? ' ' + S.unit : '')))}${delta}</span></button></li>`;
@@ -40,13 +40,13 @@
       window.LX_wiki(e.target.dataset.w).then((w) => { if (w && w.img) e.target.innerHTML = `<img src="${esc(w.img)}" alt="" loading="lazy">`; });
     }), { rootMargin: '200px' }) : null;
     const origRender = render;
-    render = function () { origRender(); if (io && window.LX_IMG_OK && !S.noWiki) host.querySelectorAll('.th').forEach((t) => io.observe(t)); };
+    render = function () { origRender(); if (io && window.LX_IMG_OK && !S.noWiki) host.querySelectorAll('.th[data-w]').forEach((t) => io.observe(t)); };
     render();
     host.addEventListener('click', (e) => {
       const b = e.target.closest('.bar-row'); if (!b) return;
       const it = S.items[+b.dataset.i];
       const v = val(it);
-      window.LX_open({ w: S.noWiki ? false : (it.w || it.t), t: it.t, n: [it.sub, it.label || (v == null ? '' : fmt(v) + (S.unit ? ' ' + S.unit : ''))].filter(Boolean).join(' · '), g: it.d || it.g || S.blurb || '', x: it.x, src: it.src, srcName: it.srcName }, S.ctx || '');
+      window.LX_open({ w: S.noWiki || it.w === false ? false : (it.w || it.t), t: it.t, n: [it.sub, it.label || (v == null ? '' : fmt(v) + (S.unit ? ' ' + S.unit : ''))].filter(Boolean).join(' · '), g: it.d || it.g || S.blurb || '', x: it.x, src: it.src, srcName: it.srcName }, S.ctx || '');
     });
     const tog = document.querySelector(`[data-for="${S.id}"]`);
     if (tog) tog.addEventListener('click', (e) => {
