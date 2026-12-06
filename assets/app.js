@@ -7,23 +7,47 @@
   // ---------- Wikipedia summaries + Commons images (fetched at view time) ----------
   const IMG_OK = window.LX_IMAGES !== false;
   const wcache = new Map();
+  const API = 'https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1' +
+    '&prop=extracts%7Cpageimages%7Cinfo%7Cpageprops&ppprop=disambiguation&exintro=1&explaintext=1&exsentences=4' +
+    '&piprop=thumbnail&pithumbsize=320&inprop=url&titles=';
+  let queue = [], timer = null;
+  function shape(pg) {
+    if (!pg || pg.missing || pg.invalid || (pg.pageprops && 'disambiguation' in pg.pageprops)) return null;
+    let img = pg.thumbnail && pg.thumbnail.source;
+    if (img && img.includes('/wikipedia/en/')) img = null; // local, often non-free, files: skip
+    const m = img && img.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
+    return { title: pg.title, extract: pg.extract || '', url: pg.fullurl || ('https://en.wikipedia.org/wiki/' + encodeURIComponent(pg.title)),
+      img, big: img ? img.replace(/\/\d+px-/, '/640px-') : null, file: m ? 'https://commons.wikimedia.org/wiki/File:' + m[1] : null };
+  }
+  function flush() {
+    timer = null;
+    const batch = queue.splice(0, 50);
+    if (queue.length) timer = setTimeout(flush, 0);
+    fetch(API + batch.map((q) => encodeURIComponent(q.title)).join('%7C'))
+      .then((r) => r.json())
+      .then((j) => {
+        const q = j.query || {}; const map = {};
+        (q.normalized || []).forEach((n) => { map[n.from] = n.to; });
+        (q.redirects || []).forEach((n) => { map[n.from] = n.to; });
+        const pages = {}; (q.pages || []).forEach((pg) => { pages[pg.title] = pg; });
+        batch.forEach((it) => {
+          let t = it.title, guard = 0; while (map[t] && guard++ < 3) t = map[t];
+          const out = shape(pages[t]);
+          try { sessionStorage.setItem('w2:' + it.title, JSON.stringify(out)); } catch (e) {}
+          it.resolve(out);
+        });
+      })
+      .catch(() => batch.forEach((it) => it.resolve(null)));
+  }
   function wiki(title) {
     if (!title) return Promise.resolve(null);
     if (wcache.has(title)) return wcache.get(title);
-    let stored = null;
-    try { stored = JSON.parse(sessionStorage.getItem('w:' + title) || 'null'); } catch (e) {}
-    const p = stored ? Promise.resolve(stored) : fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title.replace(/ /g, '_')))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (!j || j.type === 'disambiguation') return null;
-        let img = j.thumbnail && j.thumbnail.source;
-        if (img && img.includes('/wikipedia/en/')) img = null; // local, often non-free, files: skip
-        const big = img && j.originalimage ? (j.originalimage.source.includes('/wikipedia/en/') ? img : img.replace(/\/\d+px-/, '/640px-')) : img;
-        const m = img && img.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
-        const out = { title: j.title, extract: j.extract || '', url: j.content_urls && j.content_urls.desktop.page, img, big, file: m ? 'https://commons.wikimedia.org/wiki/File:' + m[1] : null };
-        try { sessionStorage.setItem('w:' + title, JSON.stringify(out)); } catch (e) {}
-        return out;
-      }).catch(() => null);
+    let stored;
+    try { stored = sessionStorage.getItem('w2:' + title); } catch (e) {}
+    const p = stored != null ? Promise.resolve(JSON.parse(stored)) : new Promise((resolve) => {
+      queue.push({ title, resolve });
+      if (!timer) timer = setTimeout(flush, 40);
+    });
     wcache.set(title, p);
     return p;
   }
@@ -138,5 +162,50 @@
       const b = e.target.closest('button.nbtn');
       if (b) { const f = flat[+b.dataset.i]; if (!f.it.w && f.it.w !== false) f.it._w = f.it.t.replace(/"/g, ''); openItem(f.it, f.ctx); }
     });
+
+    // radial graphic (D3 from CDN; the list above stays the accessible version)
+    const fig = document.getElementById('tree-graphic');
+    if (fig) {
+      const sc = document.createElement('script');
+      sc.src = '/assets/vendor/d3.min.js';
+      sc.onload = () => drawRadial(fig, T.root);
+      sc.onerror = () => fig.remove();
+      document.head.appendChild(sc);
+    }
+    function drawRadial(fig, data) {
+      const d3 = window.d3;
+      const root = d3.hierarchy(data, (d) => d.children);
+      const leaves = root.leaves().length;
+      const size = Math.max(820, Math.min(1400, leaves * 11));
+      const R = size / 2 - 150;
+      d3.cluster().size([2 * Math.PI, R]).separation((a, b) => (a.parent === b.parent ? 1 : 1.6))(root);
+      const svg = d3.create('svg').attr('viewBox', [-size / 2, -size / 2, size, size]).attr('width', size).attr('height', size)
+        .attr('role', 'img').attr('aria-label', T.caption + ', drawn as a radial tree');
+      svg.append('g').attr('fill', 'none').attr('stroke', '#4a4a44').attr('stroke-width', 1)
+        .selectAll('path').data(root.links()).join('path')
+        .attr('d', d3.linkRadial().angle((d) => d.x).radius((d) => d.y));
+      const pt = (d) => `rotate(${(d.x * 180) / Math.PI - 90}) translate(${d.y},0)`;
+      const node = svg.append('g').selectAll('g').data(root.descendants()).join('g')
+        .attr('transform', pt).attr('class', 'tg-node').attr('tabindex', 0).attr('role', 'button')
+        .attr('aria-label', (d) => d.data.t + (d.data.x ? ', has a hidden fact' : ''))
+        .on('click', (e, d) => open(d)).on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(d); } });
+      node.append('circle').attr('r', (d) => (d.depth === 0 ? 9 : d.depth === 1 ? 7 : d.children ? 5 : 4))
+        .attr('fill', (d) => (d.data.x ? '#FF4A2E' : d.children ? '#EDEBE4' : '#A3A097')).attr('stroke', '#0D0D0C').attr('stroke-width', 2);
+      node.append('title').text((d) => d.data.t);
+      node.filter((d) => d.depth > 0 && !(d.children && d.children.length === 1 && d.depth > 2)).append('text')
+        .attr('dy', '0.32em').attr('x', (d) => (d.x < Math.PI === !d.children ? 9 : -9))
+        .attr('text-anchor', (d) => (d.x < Math.PI === !d.children ? 'start' : 'end'))
+        .attr('transform', (d) => (d.x >= Math.PI ? 'rotate(180)' : null))
+        .attr('class', (d) => 'tg-t d' + Math.min(d.depth, 3))
+        .text((d) => d.data.t)
+        .clone(true).lower().attr('class', (d) => 'tg-t tg-halo d' + Math.min(d.depth, 3));
+      fig.appendChild(svg.node());
+      fig.scrollLeft = (fig.scrollWidth - fig.clientWidth) / 2;
+      function open(d) {
+        const it = d.data; const path = d.ancestors().reverse().slice(0, -1).map((a) => a.data.t).join(' › ') || 'Root';
+        if (!it.w && it.w !== false) it._w = it.t.replace(/"/g, '');
+        openItem(it, path);
+      }
+    }
   }
 })();
