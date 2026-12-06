@@ -12,6 +12,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
+
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/assets/site.js"></script>
 <link rel="canonical" href="https://lists.exposed/organs/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lists.exposed">
@@ -33,7 +36,8 @@
 <a class="sr" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="mark" href="/" aria-label="lists.exposed home">lists<b>.exposed</b></a>
-<nav class="nav" aria-label="Lists"><a href="/titles/">Titles</a><a href="/governments/">Governments</a><a href="/cities/">Cities</a><a href="/tree-of-life/">Life</a><a href="/#files">All files</a></nav>
+<button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="4" r="2" fill="currentColor"/><circle cx="10" cy="10" r="2" fill="currentColor"/><circle cx="10" cy="16" r="2" fill="currentColor"/></svg></button>
+<nav class="nav" id="site-nav" aria-label="Lists"><a href="/titles/">Titles</a><a href="/governments/">Governments</a><a href="/cities/">Cities</a><a href="/tree-of-life/">Life</a><a href="/#files">All files</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <section class="hero">
@@ -55,10 +59,64 @@
 <div><h2>Related files</h2><div class="rel"><a href="/elements/">010 · The elements, ranked →</a><a href="/bones/">024 · Bones of the body →</a></div></div>
 </section>
 </main>
-<footer><div class="wrap">
-<span>lists.exposed — every hierarchy is hiding something.</span>
-<span>Draft. Facts checked against linked sources; corrections welcome.</span>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-main">
+<p class="foot-mark"><a class="mark" href="/" aria-label="lists.exposed home">lists<b>.exposed</b></a></p>
+<p class="foot-tag">Every hierarchy is hiding something.</p>
+<p class="foot-made">Built by Dad for Zara.</p>
+</div>
+<div class="foot-links">
+<button type="button" class="foot-btn" data-modal="m-about">About &amp; disclaimer</button>
+<button type="button" class="foot-btn" data-modal="m-credits">Sources &amp; credits</button>
+<a class="foot-btn" href="https://github.com/erikfetzer/list-hierarchy-order-chart-site" target="_blank" rel="noopener">GitHub repo ↗</a>
+</div>
+<p class="foot-disc"><strong>Disclaimer:</strong> rankings simplify messy history, and figures are approximate. Facts come from public sources linked on each page; check them before relying on anything here. Not affiliated with any organisation, publisher or brand mentioned.</p>
 </div></footer>
+<dialog class="modal" id="m-about" aria-labelledby="m-about-h">
+<div class="modal-in">
+<button class="close" type="button" data-close>Close ✕</button>
+<p class="kicker">About</p>
+<h2 id="m-about-h">What this is</h2>
+<p>lists.exposed is a collection of visual lists of how the world is ranked, ruled and related: grids, trees and ranked charts, each with a few red-marked cells hiding a fact that doesn't fit the chart.</p>
+<p>It was built by Dad for Zara, as a place to explore and argue about how things are ordered.</p>
+<h3>Disclaimer</h3>
+<ul>
+<li>Every list simplifies. Rows and tiers group things that are only roughly equivalent, and each page says where the comparison breaks.</li>
+<li>Numbers are approximate and change: leaders, heirs, box office, sales and populations are dated on their pages.</li>
+<li>Opinions are labelled as opinions (for example, superhero power tiers).</li>
+<li>Religious and cultural traditions are described in their own terms, without judgment.</li>
+<li>Listing a state, title or group takes no political position on its status or recognition.</li>
+<li>Nothing here is professional advice of any kind.</li>
+</ul>
+<p>Spotted a mistake? Open an issue on the <a href="https://github.com/erikfetzer/list-hierarchy-order-chart-site/issues" target="_blank" rel="noopener">GitHub repo</a>.</p>
+</div>
+</dialog>
+<dialog class="modal" id="m-credits" aria-labelledby="m-credits-h">
+<div class="modal-in">
+<button class="close" type="button" data-close>Close ✕</button>
+<p class="kicker">Resources</p>
+<h2 id="m-credits-h">Sources &amp; credits</h2>
+<h3>Text and pictures</h3>
+<ul>
+<li>Summaries in the pop-out panels come from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, and link to their articles.</li>
+<li>Photos load from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. Each has its own licence and author, credited on its file page, which every photo links to.</li>
+</ul>
+<h3>Data</h3>
+<ul>
+<li>Each page lists its own sources under "Sources", and each hidden fact links to where it comes from.</li>
+<li>Main datasets: <a href="https://population.un.org/wup/" target="_blank" rel="noopener">UN World Urbanization Prospects 2025</a>, <a href="https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government" target="_blank" rel="noopener">Wikipedia's heads of state and government</a>, <a href="https://fortune.com/ranking/global500/" target="_blank" rel="noopener">Fortune Global 500</a>, <a href="https://www.akc.org/" target="_blank" rel="noopener">American Kennel Club</a>, <a href="https://www.boxofficemojo.com/" target="_blank" rel="noopener">Box Office Mojo</a>, <a href="https://www.usgs.gov/" target="_blank" rel="noopener">USGS</a>, <a href="https://www.who.int/" target="_blank" rel="noopener">WHO</a>, <a href="https://www.ctbuh.org/" target="_blank" rel="noopener">CTBUH</a> and <a href="https://www.fifa.com/" target="_blank" rel="noopener">FIFA</a>.</li>
+</ul>
+<h3>Code, flags and fonts</h3>
+<ul>
+<li>Flags: <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener">flag-icons</a> (MIT licence); five flags not in that set were drawn for this site.</li>
+<li>Radial tree graphics: <a href="https://d3js.org/" target="_blank" rel="noopener">D3</a> (ISC licence).</li>
+<li>Fonts: Archivo, IBM Plex Mono and Inter, via <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a> (SIL Open Font License).</li>
+<li>Hosting and privacy-friendly visit counts: <a href="https://vercel.com/docs/analytics" target="_blank" rel="noopener">Vercel</a>.</li>
+</ul>
+<h3>Trademarks</h3>
+<p>Names of companies, brands, films, games and fictional characters belong to their owners and are used only to identify them. Comic characters are owned by their publishers. No images of them are shown.</p>
+</div>
+</dialog>
 <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
 <div class="in"><button class="close" type="button">Close ✕</button><div class="body" style="display:flex;flex-direction:column;gap:16px;flex:1"></div></div>
 </dialog>
