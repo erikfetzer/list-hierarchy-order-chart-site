@@ -1,4 +1,4 @@
-// lists.exposed — country table: flag, name, system, leaders. Data: window.COUNTRIES, window.SYSTEMS.
+// hierarchy.guide — country table: flag, name, system, leaders. Data: window.COUNTRIES, window.SYSTEMS.
 (function () {
   const C = window.COUNTRIES, S = window.SYSTEMS, host = document.getElementById('countries');
   if (!C || !S || !host) return;

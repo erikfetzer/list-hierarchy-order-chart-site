@@ -1,4 +1,4 @@
-// lists.exposed — site chrome: mobile menu and footer modals.
+// hierarchy.guide — site chrome: mobile menu and footer modals.
 (function () {
   // mobile kebab menu
   const btn = document.getElementById('menu-btn');

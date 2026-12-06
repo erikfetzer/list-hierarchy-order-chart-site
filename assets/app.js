@@ -1,4 +1,4 @@
-// lists.exposed — renders a list (matrix or tree) and the "expose" drawer.
+// hierarchy.guide — renders a list (matrix or tree) and the "expose" drawer.
 // Matrix pages: window.LIST = { caption, corner, cols:[{name,sub}], rows:[{num,label,sub,cells:[item]}] }
 // Tree pages:   window.TREE = { caption, root: item & { children:[item] } }
 // item = { t, n?, g, d?, x?, src?, srcName? }  — x is the hidden "exposed" fact.
@@ -67,7 +67,7 @@
     if (c.n) h += `<span class="native">${esc(c.n)}</span>`;
     h += `<p class="gloss">${esc(c.d || c.g)}</p>`;
     if (c.x) {
-      h += `<div class="exposed"><span class="lab">■ EXPOSED</span><button class="reveal" type="button"><span class="bar redact anim" aria-hidden="true"></span><span class="bar redact anim" aria-hidden="true"></span><span class="bar redact anim" aria-hidden="true"></span><span class="hint">Tap to declassify →</span></button><p hidden>${esc(c.x)}</p></div>`;
+      h += `<div class="exposed"><span class="lab">▲ ONE LEVEL DEEPER</span><button class="reveal" type="button"><span class="stairs" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Go a level deeper →</span></button><p hidden>${esc(c.x)}</p></div>`;
     }
     if (c.src) h += `<p class="src">Source: <a href="${esc(c.src)}" target="_blank" rel="noopener">${esc(c.srcName || 'Read more')}</a></p>`;
     body.innerHTML = h;
@@ -116,7 +116,7 @@
         if (!c || !c.t || c.t === '—') {
           html += `<td><div class="cell empty"><span class="t">—</span><span class="g">${esc(c && c.g)}</span></div></td>`;
         } else {
-          html += `<td><button class="cell" type="button" data-r="${ri}" data-c="${ci}" aria-label="${esc(c.t)}, ${esc(L.cols[ci].name)}${c.x ? ', has a hidden fact' : ''}">${c.x ? '<span class="dot" aria-hidden="true"></span>' : ''}<span class="t">${esc(c.t)}</span>${c.n ? `<span class="n">${esc(c.n)}</span>` : ''}<span class="g">${esc(c.g)}</span></button></td>`;
+          html += `<td><button class="cell" type="button" data-r="${ri}" data-c="${ci}" aria-label="${esc(c.t)}, ${esc(L.cols[ci].name)}${c.x ? ', has a deeper fact' : ''}">${c.x ? '<span class="dot" aria-hidden="true"></span>' : ''}<span class="t">${esc(c.t)}</span>${c.n ? `<span class="n">${esc(c.n)}</span>` : ''}<span class="g">${esc(c.g)}</span></button></td>`;
         }
       });
       html += '</tr>';
@@ -167,7 +167,7 @@
       let h = `<li class="d${Math.min(depth, 4)}${folded ? ' closed' : ''}"><div class="node">`;
       if (kids.length) h += `<button class="tog" type="button" aria-expanded="${!folded}" aria-label="${folded ? 'Expand' : 'Collapse'} ${esc(it.t)}"><span aria-hidden="true">${folded ? '+' : '−'}</span></button>`;
       else h += '<span class="tog leaf" aria-hidden="true"></span>';
-      h += `<button class="nbtn" type="button" data-i="${id}">${it.n ? `<span class="rk">${esc(it.n)}</span>` : ''}<span class="nm">${esc(it.t)}</span>${it.x ? '<span class="dot" aria-hidden="true"></span><span class="sr">, has a hidden fact</span>' : ''}</button>`;
+      h += `<button class="nbtn" type="button" data-i="${id}">${it.n ? `<span class="rk">${esc(it.n)}</span>` : ''}<span class="nm">${esc(it.t)}</span>${it.x ? '<span class="dot" aria-hidden="true"></span><span class="sr">, has a deeper fact</span>' : ''}</button>`;
       if (it.g) h += `<span class="ng">${esc(it.g)}</span>`;
       h += '</div>';
       if (kids.length) {
@@ -217,10 +217,10 @@
       const pt = (d) => `rotate(${(d.x * 180) / Math.PI - 90}) translate(${d.y},0)`;
       const node = svg.append('g').selectAll('g').data(root.descendants()).join('g')
         .attr('transform', pt).attr('class', 'tg-node').attr('tabindex', 0).attr('role', 'button')
-        .attr('aria-label', (d) => d.data.t + (d.data.x ? ', has a hidden fact' : ''))
+        .attr('aria-label', (d) => d.data.t + (d.data.x ? ', has a deeper fact' : ''))
         .on('click', (e, d) => open(d)).on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(d); } });
       node.append('circle').attr('r', (d) => (d.depth === 0 ? 9 : d.depth === 1 ? 7 : d.children ? 5 : 4))
-        .attr('fill', (d) => (d.data.x ? '#FF4A2E' : d.children ? '#EDEBE4' : '#A3A097')).attr('stroke', '#0D0D0C').attr('stroke-width', 2);
+        .attr('fill', (d) => (d.data.x ? '#E8B341' : d.children ? '#EDEBE4' : '#A3A097')).attr('stroke', '#0D0D0C').attr('stroke-width', 2);
       node.append('title').text((d) => d.data.t);
       node.filter((d) => d.depth > 0 && !(d.children && d.children.length === 1 && d.depth > 2)).append('text')
         .attr('dy', '0.32em').attr('x', (d) => (d.x < Math.PI === !d.children ? 9 : -9))

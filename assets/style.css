@@ -1,7 +1,7 @@
-/* lists.exposed — darkroom / declassified */
+/* hierarchy.guide — dark field, brass steps */
 :root{
   --bg:#0D0D0C; --surface:#151513; --surface-2:#1C1C19; --line:#2B2B27;
-  --text:#EDEBE4; --muted:#A3A097; --red:#FF4A2E; --red-deep:#C2321B;
+  --text:#EDEBE4; --muted:#A3A097; --red:#E8B341; --red-deep:#A87B1E;
   --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
@@ -19,7 +19,7 @@ a:hover{color:var(--red)}
 .top{border-bottom:1px solid var(--line);position:relative}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;padding-bottom:16px}
 .mark{display:inline-flex;align-items:center;font-family:var(--mono);font-weight:600;font-size:18px;letter-spacing:-.01em;text-decoration:none;color:var(--text)}
-.mark b{background:var(--red);color:#0D0D0C;padding:2px 6px;margin-left:1px;font-weight:600}
+.mark{display:inline-flex;align-items:center}.mark .steps{width:20px;height:20px;fill:var(--red);flex:none;margin-right:9px}.mark b{color:var(--red);font-weight:600}
 .mark:hover{color:var(--text)}
 .nav{display:flex;flex-wrap:wrap;gap:4px;font-family:var(--mono);font-size:13px}
 .nav a{padding:12px 12px;text-decoration:none;color:var(--muted);border:1px solid transparent}
@@ -102,9 +102,10 @@ dialog.drawer::backdrop{background:rgba(0,0,0,.6)}
 .exposed .lab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--red);margin-bottom:10px;display:block}
 .exposed p{margin:0;font-size:16px}
 .reveal{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:6px 0}
-.reveal .bar{display:block;height:14px;margin:6px 0}
-.reveal .bar:nth-child(2){width:82%}
-.reveal .bar:nth-child(3){width:58%}
+.reveal .stairs{display:flex;align-items:flex-end;gap:6px;height:44px}
+.reveal .stairs i{display:block;width:28px;background:var(--line);transition:background .2s,height .2s}
+.reveal .stairs i:nth-child(1){height:34%}.reveal .stairs i:nth-child(2){height:67%}.reveal .stairs i:nth-child(3){height:100%;background:var(--red)}
+.reveal:hover .stairs i,.reveal:focus-visible .stairs i{background:var(--red)}
 .reveal .hint{display:block;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted)}
 .reveal:hover .hint,.reveal:focus-visible .hint{color:var(--text)}
 .reveal:focus-visible{outline:2px solid var(--red);outline-offset:4px}
@@ -254,12 +255,12 @@ ol.bars:not(.thumbs) .th{display:none}
 .tg-hint{position:sticky;left:12px;top:12px;align-self:flex-start;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;margin-right:-160px;z-index:1}
 .tg-node{cursor:pointer}
 .tg-node:focus{outline:none}
-.tg-node:focus-visible circle,.tg-node:hover circle{stroke:#FF4A2E;stroke-width:3}
+.tg-node:focus-visible circle,.tg-node:hover circle{stroke:#E8B341;stroke-width:3}
 .tg-t{font-family:var(--mono);font-size:11px;fill:#C9C6BC}
 .tg-t.d1{font-family:var(--display);font-stretch:75%;font-variation-settings:"wdth" 75;font-weight:800;font-size:17px;text-transform:uppercase;fill:#EDEBE4}
 .tg-t.d2{font-size:12px;font-weight:600;fill:#EDEBE4}
 .tg-t.tg-halo{stroke:#0D0D0C;stroke-width:4px;stroke-linejoin:round;fill:none}
-.tg-node:hover .tg-t,.tg-node:focus-visible .tg-t{fill:#FF4A2E}
+.tg-node:hover .tg-t,.tg-node:focus-visible .tg-t{fill:#E8B341}
 .colpick{align-items:center;margin:0 0 12px}
 .colpick .cp-l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:6px}
 .colpick .chip{min-height:40px;padding:8px 10px}
@@ -322,3 +323,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.65)}
 .seeit{margin:10px 0 0}.seeit-a{display:inline-block;padding:8px 12px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-family:var(--mono,monospace);font-size:12px}
 .seeit-a:hover{border-color:var(--red);color:var(--red)}
 .th.none{visibility:hidden}
+
+.hero h1 .gold{color:var(--red)}
+.legend i{clip-path:polygon(0 100%,0 66%,33% 66%,33% 33%,66% 33%,66% 0,100% 0,100% 100%)}
+.dot{clip-path:polygon(0 100%,0 66%,33% 66%,33% 33%,66% 33%,66% 0,100% 0,100% 100%)}

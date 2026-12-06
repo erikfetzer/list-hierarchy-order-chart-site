@@ -1,4 +1,4 @@
-// lists.exposed — ranked bar lists. window.RANKED = { sections:[{ id, years?:[{key,label}], scale?:'log', unit, fmt?, items:[{ t, sub?, c?(flag code), v | {key:value}, label?, x?, src?, srcName?, d? }] }] }
+// hierarchy.guide — ranked bar lists. window.RANKED = { sections:[{ id, years?:[{key,label}], scale?:'log', unit, fmt?, items:[{ t, sub?, c?(flag code), v | {key:value}, label?, x?, src?, srcName?, d? }] }] }
 (function () {
   const R = window.RANKED; if (!R) return;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

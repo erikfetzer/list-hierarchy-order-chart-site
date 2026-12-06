@@ -1,7 +1,7 @@
 {
-  "name": "lists.exposed",
-  "short_name": "lists.exposed",
-  "description": "Every hierarchy is hiding something. Visual, sourced lists of how the world is ranked, ruled and related.",
+  "name": "hierarchy.guide",
+  "short_name": "hierarchy.guide",
+  "description": "Who outranks whom, and why. Visual, sourced lists of how the world is ranked, ruled and related.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0D0D0C",
