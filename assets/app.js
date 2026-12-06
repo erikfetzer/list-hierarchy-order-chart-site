@@ -17,7 +17,7 @@
     if (img && img.includes('/wikipedia/en/')) img = null; // local, often non-free, files: skip
     const m = img && img.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
     return { title: pg.title, extract: pg.extract || '', url: pg.fullurl || ('https://en.wikipedia.org/wiki/' + encodeURIComponent(pg.title)),
-      img, big: img ? img.replace(/\/\d+px-/, '/640px-') : null, file: m ? 'https://commons.wikimedia.org/wiki/File:' + m[1] : null };
+      img, big: img ? img.replace(/\/\d+px-/, '/500px-') : null, file: m ? 'https://commons.wikimedia.org/wiki/File:' + m[1] : null };
   }
   function flush() {
     timer = null;
@@ -81,7 +81,7 @@
         slot.removeAttribute('aria-busy'); slot.classList.remove('loading');
         if (!w) { slot.remove(); return; }
         let h2 = '';
-        if (IMG_OK && w.big) h2 += `<figure><img src="${esc(w.big)}" alt="${esc(w.title)}" loading="lazy"><figcaption>Image: ${w.file ? `<a href="${esc(w.file)}" target="_blank" rel="noopener">Wikimedia Commons</a> (see file for licence)` : 'Wikimedia Commons'}</figcaption></figure>`;
+        if (IMG_OK && w.big) h2 += `<figure><img src="${esc(w.big)}" alt="${esc(w.title)}" loading="lazy" onerror="if(this.dataset.f!=='1'){this.dataset.f='1';this.src='${esc(w.img)}'}else{this.parentNode.remove()}"><figcaption>Image: ${w.file ? `<a href="${esc(w.file)}" target="_blank" rel="noopener">Wikimedia Commons</a> (see file for licence)` : 'Wikimedia Commons'}</figcaption></figure>`;
         if (w.extract) h2 += `<p class="wx">${esc(w.extract.length > 420 ? w.extract.slice(0, 420).replace(/\s\S*$/, '') + '…' : w.extract)}</p><p class="wsrc">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia: ${esc(w.title)}</a> (CC BY-SA)</p>`;
         slot.innerHTML = h2;
       });
