@@ -10,20 +10,23 @@
   const API = 'https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1' +
     '&prop=extracts%7Cpageimages%7Cinfo%7Cpageprops&ppprop=disambiguation&exintro=1&explaintext=1&exsentences=4' +
     '&piprop=thumbnail&pithumbsize=320&inprop=url&titles=';
-  let queue = [], timer = null;
+  const queues = { 0: [], 1: [] }, timers = { 0: null, 1: null };
   function shape(pg) {
     if (!pg || pg.missing || pg.invalid || (pg.pageprops && 'disambiguation' in pg.pageprops)) return null;
-    let img = pg.thumbnail && pg.thumbnail.source;
-    if (img && img.includes('/wikipedia/en/')) img = null; // local, often non-free, files: skip
+    let img = pg.thumbnail && pg.thumbnail.source, fair = null;
+    // en.wikipedia-local files are usually non-free: kept apart, shown only on rows flagged fu (fair use)
+    if (img && img.includes('/wikipedia/en/')) { fair = img; img = null; }
+    const fm = fair && fair.match(/\/wikipedia\/en\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
     const m = img && img.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
     return { title: pg.title, extract: pg.extract || '', url: pg.fullurl || ('https://en.wikipedia.org/wiki/' + encodeURIComponent(pg.title)),
-      img, big: img ? img.replace(/\/\d+px-/, '/500px-') : null, file: m ? 'https://commons.wikimedia.org/wiki/File:' + m[1] : null };
+      img, big: img ? img.replace(/\/\d+px-/, '/500px-') : null, file: m ? 'https://commons.wikimedia.org/wiki/File:' + m[1] : null,
+      fair, fairFile: fm ? 'https://en.wikipedia.org/wiki/File:' + fm[1] : null };
   }
-  function flush() {
-    timer = null;
+  function flush(fu) {
+    const queue = queues[fu]; timers[fu] = null;
     const batch = queue.splice(0, 50);
-    if (queue.length) timer = setTimeout(flush, 0);
-    fetch(API + batch.map((q) => encodeURIComponent(q.title)).join('%7C'))
+    if (queue.length) timers[fu] = setTimeout(() => flush(fu), 0);
+    fetch(API.replace('&inprop=url', fu ? '&pilicense=any&inprop=url' : '&inprop=url') + batch.map((q) => encodeURIComponent(q.title)).join('%7C'))
       .then((r) => r.json())
       .then((j) => {
         const q = j.query || {}; const map = {};
@@ -33,22 +36,23 @@
         batch.forEach((it) => {
           let t = it.title, guard = 0; while (map[t] && guard++ < 3) t = map[t];
           const out = shape(pages[t]);
-          try { sessionStorage.setItem('w2:' + it.title, JSON.stringify(out)); } catch (e) {}
+          try { sessionStorage.setItem('w3:' + fu + ':' + it.title, JSON.stringify(out)); } catch (e) {}
           it.resolve(out);
         });
       })
       .catch(() => batch.forEach((it) => it.resolve(null)));
   }
-  function wiki(title) {
+  function wiki(title, fuArg) {
     if (!title) return Promise.resolve(null);
-    if (wcache.has(title)) return wcache.get(title);
+    const fu = fuArg ? 1 : 0, key = fu + ':' + title;
+    if (wcache.has(key)) return wcache.get(key);
     let stored;
-    try { stored = sessionStorage.getItem('w2:' + title); } catch (e) {}
+    try { stored = sessionStorage.getItem('w3:' + key); } catch (e) {}
     const p = stored != null ? Promise.resolve(JSON.parse(stored)) : new Promise((resolve) => {
-      queue.push({ title, resolve });
-      if (!timer) timer = setTimeout(flush, 40);
+      queues[fu].push({ title, resolve });
+      if (!timers[fu]) timers[fu] = setTimeout(() => flush(fu), 40);
     });
-    wcache.set(title, p);
+    wcache.set(key, p);
     return p;
   }
   window.LX_wiki = wiki; window.LX_IMG_OK = IMG_OK;
@@ -77,12 +81,15 @@
       const slot = document.createElement('div'); slot.className = 'wiki loading'; slot.setAttribute('aria-busy', 'true');
       const ex = body.querySelector('.exposed');
       body.insertBefore(slot, ex || body.querySelector('.src') || null);
-      wiki(wt).then((w) => {
+      wiki(wt, c.fu).then((w) => {
         slot.removeAttribute('aria-busy'); slot.classList.remove('loading');
         if (!w) { slot.remove(); return; }
         let h2 = '';
-        if (IMG_OK && w.big) h2 += `<figure><img src="${esc(w.big)}" alt="${esc(w.title)}" loading="lazy" onerror="if(this.dataset.f!=='1'){this.dataset.f='1';this.src='${esc(w.img)}'}else{this.parentNode.remove()}"><figcaption>Image: ${w.file ? `<a href="${esc(w.file)}" target="_blank" rel="noopener">Wikimedia Commons</a> (see file for licence)` : 'Wikimedia Commons'}</figcaption></figure>`;
+        if (c.nopic) {}
+        else if (c.fu && !w.big && w.fair) h2 += `<figure class="fair"><img src="${esc(w.fair)}" alt="${esc(w.title)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Low-resolution image shown for identification and commentary under fair use. © the rights holder. <a href="${esc(w.fairFile || w.url)}" target="_blank" rel="noopener">File details</a></figcaption></figure>`;
+        else if (IMG_OK && w.big) h2 += `<figure><img src="${esc(w.big)}" alt="${esc(w.title)}" loading="lazy" onerror="if(this.dataset.f!=='1'){this.dataset.f='1';this.src='${esc(w.img)}'}else{this.parentNode.remove()}"><figcaption>Image: ${w.file ? `<a href="${esc(w.file)}" target="_blank" rel="noopener">Wikimedia Commons</a> (see file for licence)` : 'Wikimedia Commons'}</figcaption></figure>`;
         if (w.extract) h2 += `<p class="wx">${esc(w.extract.length > 420 ? w.extract.slice(0, 420).replace(/\s\S*$/, '') + '…' : w.extract)}</p><p class="wsrc">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia: ${esc(w.title)}</a> (CC BY-SA)</p>`;
+        h2 += `<p class="seeit"><a class="seeit-a" href="${esc(w.url)}" target="_blank" rel="noopener">See it on Wikipedia ↗</a></p>`;
         slot.innerHTML = h2;
       });
     }
