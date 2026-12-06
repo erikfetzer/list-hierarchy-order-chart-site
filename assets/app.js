@@ -4,6 +4,31 @@
 // item = { t, n?, g, d?, x?, src?, srcName? }  — x is the hidden "exposed" fact.
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // ---------- Wikipedia summaries + Commons images (fetched at view time) ----------
+  const IMG_OK = window.LX_IMAGES !== false;
+  const wcache = new Map();
+  function wiki(title) {
+    if (!title) return Promise.resolve(null);
+    if (wcache.has(title)) return wcache.get(title);
+    let stored = null;
+    try { stored = JSON.parse(sessionStorage.getItem('w:' + title) || 'null'); } catch (e) {}
+    const p = stored ? Promise.resolve(stored) : fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title.replace(/ /g, '_')))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j || j.type === 'disambiguation') return null;
+        let img = j.thumbnail && j.thumbnail.source;
+        if (img && img.includes('/wikipedia/en/')) img = null; // local, often non-free, files: skip
+        const big = img && j.originalimage ? (j.originalimage.source.includes('/wikipedia/en/') ? img : img.replace(/\/\d+px-/, '/640px-')) : img;
+        const m = img && img.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
+        const out = { title: j.title, extract: j.extract || '', url: j.content_urls && j.content_urls.desktop.page, img, big, file: m ? 'https://commons.wikimedia.org/wiki/File:' + m[1] : null };
+        try { sessionStorage.setItem('w:' + title, JSON.stringify(out)); } catch (e) {}
+        return out;
+      }).catch(() => null);
+    wcache.set(title, p);
+    return p;
+  }
+  window.LX_wiki = wiki; window.LX_IMG_OK = IMG_OK;
+
   const dlg = document.getElementById('drawer');
   const body = dlg && dlg.querySelector('.body');
   let lastFocus = null;
@@ -23,6 +48,20 @@
       btn.hidden = true;
       const p = btn.nextElementSibling; p.hidden = false; p.setAttribute('tabindex', '-1'); p.focus();
     });
+    const wt = c.w === false ? null : (c.w || c._w);
+    if (wt) {
+      const slot = document.createElement('div'); slot.className = 'wiki loading'; slot.setAttribute('aria-busy', 'true');
+      const ex = body.querySelector('.exposed');
+      body.insertBefore(slot, ex || body.querySelector('.src') || null);
+      wiki(wt).then((w) => {
+        slot.removeAttribute('aria-busy'); slot.classList.remove('loading');
+        if (!w) { slot.remove(); return; }
+        let h2 = '';
+        if (IMG_OK && w.big) h2 += `<figure><img src="${esc(w.big)}" alt="${esc(w.title)}" loading="lazy"><figcaption>Image: ${w.file ? `<a href="${esc(w.file)}" target="_blank" rel="noopener">Wikimedia Commons</a> (see file for licence)` : 'Wikimedia Commons'}</figcaption></figure>`;
+        if (w.extract) h2 += `<p class="wx">${esc(w.extract.length > 420 ? w.extract.slice(0, 420).replace(/\s\S*$/, '') + '…' : w.extract)}</p><p class="wsrc">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia: ${esc(w.title)}</a> (CC BY-SA)</p>`;
+        slot.innerHTML = h2;
+      });
+    }
     dlg.showModal();
   }
   window.LX_open = openItem;
@@ -56,7 +95,9 @@
     mHost.addEventListener('click', (e) => {
       const b = e.target.closest('button.cell'); if (!b) return;
       const r = L.rows[+b.dataset.r], ci = +b.dataset.c;
-      openItem(r.cells[ci], `${L.cols[ci].name} · ${r.num} ${r.label}`);
+      const cell = r.cells[ci];
+      if (!cell.w && cell.src && /wikipedia\.org\/wiki\//.test(cell.src)) cell._w = decodeURIComponent(cell.src.split('/wiki/')[1]).replace(/_/g, ' ');
+      openItem(cell, `${L.cols[ci].name} · ${r.num} ${r.label}`);
     });
   }
 
@@ -95,7 +136,7 @@
         return;
       }
       const b = e.target.closest('button.nbtn');
-      if (b) { const f = flat[+b.dataset.i]; openItem(f.it, f.ctx); }
+      if (b) { const f = flat[+b.dataset.i]; if (!f.it.w && f.it.w !== false) f.it._w = f.it.t.replace(/"/g, ''); openItem(f.it, f.ctx); }
     });
   }
 })();
