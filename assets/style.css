@@ -341,3 +341,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.65)}
 .pw-node{cursor:pointer;outline:none;transition:opacity .15s}.pw-node.dim{opacity:.22}
 .pw-node text{fill:var(--text);font-family:var(--body);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
 .pw-node:focus-visible circle,.pw-node:hover circle{stroke:var(--red);stroke-width:2.5}
+
+/* movement detail in the drawer */
+.drawer .era-line{font-family:var(--mono);font-size:12px;color:var(--red);margin:-4px 0 14px}
+.drawer .works,.drawer .refs{margin:16px 0;padding-top:12px;border-top:1px solid var(--line)}
+.drawer .works .lab,.drawer .refs .lab{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.drawer .works p{margin:0;font-style:italic}
+.drawer .refs ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.drawer .refs a{color:var(--text)}

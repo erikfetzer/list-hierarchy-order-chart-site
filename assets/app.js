@@ -66,9 +66,12 @@
     let h = `<span class="ctx">${esc(ctx)}</span><h2 id="drawer-title">${esc(c.t)}</h2>`;
     if (c.n) h += `<span class="native">${esc(c.n)}</span>`;
     h += `<p class="gloss">${esc(c.d || c.g)}</p>`;
+    if (c.era) h += `<p class="era-line">${esc(c.era)}</p>`;
     if (c.x) {
       h += `<div class="exposed"><span class="lab">▲ ONE LEVEL DEEPER</span><button class="reveal" type="button"><span class="stairs" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Go a level deeper →</span></button><p hidden>${esc(c.x)}</p></div>`;
     }
+    if (c.works) h += `<div class="works"><span class="lab">Key works</span><p>${esc(c.works)}</p></div>`;
+    if (c.refs && c.refs.length) h += `<div class="refs"><span class="lab">Read more</span><ul>${c.refs.map((r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)} ↗</a></li>`).join('')}</ul></div>`;
     if (c.src) h += `<p class="src">Source: <a href="${esc(c.src)}" target="_blank" rel="noopener">${esc(c.srcName || 'Read more')}</a></p>`;
     body.innerHTML = h;
     const btn = body.querySelector('.reveal');
